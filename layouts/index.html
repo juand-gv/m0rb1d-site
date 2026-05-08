@@ -1,0 +1,82 @@
+{{ define "main" }}
+<div class="container">
+
+  {{/* ── whoami prompt ── */}}
+  <div class="prompt hero-prompt">whoami<span class="cursor"></span></div>
+
+  {{/* ── hero ── */}}
+  <section class="hero">
+    <div class="hero-name">Juan D.</div>
+    <div class="hero-nick">// m0rb1d</div>
+    <p class="hero-tagline">
+      Data Engineer by day, security researcher by night.<br />
+      Building pipelines on GCP. Breaking things on Kali.<br />
+      Data is evidence — and knowing how to move it means knowing how to read it.
+    </p>
+    <div class="hero-links">
+      {{ range site.Params.social }}
+      <a href="{{ .url }}" class="hero-link" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+      {{ end }}
+      <a href="/contact/" class="hero-link">contact</a>
+    </div>
+  </section>
+
+  {{/* ── cat about.txt ── */}}
+  <section class="section-block">
+    <div class="prompt">cat about.txt</div>
+    <div class="about-bio">
+      {{ with site.Params.bio }}
+        {{ . | markdownify }}
+      {{ else }}
+        {{ with site.GetPage "/about" }}{{ .Summary }}{{ end }}
+      {{ end }}
+    </div>
+    <a href="/about/" class="view-all">→ read more</a>
+  </section>
+
+  {{/* ── ls ctf/ --recent ── */}}
+  <section class="section-block">
+    <div class="prompt">ls ctf/ --recent</div>
+    {{ $ctf := (where site.RegularPages "Section" "ctf").ByDate.Reverse }}
+    {{ if $ctf }}
+    <ul class="post-list">
+      {{ range first 3 $ctf }}
+      <li class="post-item">
+        <a href="{{ .RelPermalink }}" class="post-title">{{ .Title }}</a>
+        <span class="post-meta">{{ .Date.Format "2006-01-02" }}</span>
+        {{ with .Params.tags }}
+        <div class="tags post-desc">
+          {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+        </div>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}
+    <p class="empty-state">// no writeups yet</p>
+    {{ end }}
+    <a href="/ctf/" class="view-all">→ view all</a>
+  </section>
+
+  {{/* ── ls blog/ --recent ── */}}
+  <section class="section-block">
+    <div class="prompt">ls blog/ --recent</div>
+    {{ $blog := (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+    {{ if $blog }}
+    <ul class="post-list">
+      {{ range first 2 $blog }}
+      <li class="post-item">
+        <a href="{{ .RelPermalink }}" class="post-title">{{ .Title }}</a>
+        <span class="post-meta">{{ .Date.Format "2006-01-02" }}</span>
+        {{ with .Summary }}<p class="post-desc">{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}
+    <p class="empty-state">// no posts yet</p>
+    {{ end }}
+    <a href="/blog/" class="view-all">→ view all</a>
+  </section>
+
+</div>
+{{ end }}

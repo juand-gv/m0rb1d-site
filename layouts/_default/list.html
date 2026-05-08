@@ -1,0 +1,35 @@
+{{ define "main" }}
+<div class="content-wrap">
+
+  <div class="prompt section-prompt">ls {{ .Section }}/<span class="cursor"></span></div>
+
+  {{ with .Content }}
+  <div class="section-intro page-content">{{ . }}</div>
+  {{ end }}
+
+  {{ if .Pages }}
+  <ul class="post-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <li class="post-item">
+      <a href="{{ .RelPermalink }}" class="post-title">{{ .Title }}</a>
+      <div class="post-item-right">
+        <span class="post-meta">{{ .Date.Format "2006-01-02" }}</span>
+        {{ with .Params.difficulty }}
+          <span class="difficulty" data-level="{{ lower . }}">{{ . }}</span>
+        {{ end }}
+      </div>
+      {{ if or .Params.tags .Params.platform }}
+      <div class="tags post-desc">
+        {{ with .Params.platform }}<span class="tag">{{ . }}</span>{{ end }}
+        {{ range .Params.tags }}<span class="tag">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p class="empty-state">// no entries yet</p>
+  {{ end }}
+
+</div>
+{{ end }}

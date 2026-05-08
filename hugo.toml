@@ -1,0 +1,29 @@
+baseURL = "https://juand-gv.github.io/m0rb1d-site/"
+languageCode = "en-us"
+title = "m0rb1d"
+theme = "poison"
+
+[params]
+  brand = "m0rb1d"
+  description = "Data Engineer by day, security researcher by night."
+  bio = "Data Engineer by day, security researcher by night. I build pipelines on GCP and break things on Kali. Data is evidence — and knowing how to move it means knowing how to read it."
+  avatar = "img/avatar.png"
+  disable_theme_toggle = false
+  show_manage_cookies = false
+
+  menu = [
+    {Name = "~/about", URL = "/about/"},
+    {Name = "~/ctf", URL = "/ctf/"},
+    {Name = "~/tools", URL = "/tools/"},
+    {Name = "~/blog", URL = "/blog/"},
+    {Name = "~/contact", URL = "/contact/"},
+  ]
+
+  social = [
+    {name = "github", url = "https://github.com/juand-gv"},
+    {name = "linkedin", url = "https://linkedin.com/in/jdgallegov"},
+  ]
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
