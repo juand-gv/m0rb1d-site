@@ -17,7 +17,7 @@
       {{ range site.Params.social }}
       <a href="{{ .url }}" class="hero-link" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
       {{ end }}
-      <a href="/contact/" class="hero-link">contact</a>
+      <a href="{{ "contact/" | relURL }}" class="hero-link">contact</a>
     </div>
   </section>
 
@@ -31,7 +31,7 @@
         {{ with site.GetPage "/about" }}{{ .Summary }}{{ end }}
       {{ end }}
     </div>
-    <a href="/about/" class="view-all">→ read more</a>
+    <a href="{{ "about/" | relURL }}" class="view-all">→ read more</a>
   </section>
 
   {{/* ── ls ctf/ --recent ── */}}
@@ -55,7 +55,7 @@
     {{ else }}
     <p class="empty-state">// no writeups yet</p>
     {{ end }}
-    <a href="/ctf/" class="view-all">→ view all</a>
+    <a href="{{ "ctf/" | relURL }}" class="view-all">→ view all</a>
   </section>
 
   {{/* ── ls blog/ --recent ── */}}
@@ -75,7 +75,7 @@
     {{ else }}
     <p class="empty-state">// no posts yet</p>
     {{ end }}
-    <a href="/blog/" class="view-all">→ view all</a>
+    <a href="{{ "blog/" | relURL }}" class="view-all">→ view all</a>
   </section>
 
 </div>
