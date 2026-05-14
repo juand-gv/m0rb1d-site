@@ -5,9 +5,8 @@ theme = "poison"
 
 [params]
   brand = "m0rb1d"
-  description = "Data Engineer by day, security researcher by night."
-  bio = "Data Engineer by day, security researcher by night. I build pipelines on GCP and break things on Kali. Data is evidence — and knowing how to move it means knowing how to read it."
-  avatar = "img/avatar.png"
+  description = "Data Engineer and security researcher in formation."
+  bio = "Data Engineer pivoting into security. I follow the data — wherever it leads."
   disable_theme_toggle = false
   show_manage_cookies = false
 
